@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bichone Trufado: campanha de lançamento “Sua nova obsessão”.">
+<title>Bichone Trufado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta extraída das peças: rosa, verde néon, tinta e branco. Títulos em Zen Dots, textos em Noto Sans. */
+:root{
+  color-scheme:light;
+  --ink:#1A0B14;
+  --paper:#FFFFFF;
+  --pink:#FF1A8C;
+  --pink-soft:#FFD3E8;
+  --green:#4DFF00;
+  --green-soft:#D9FFB8;
+  --display:'Zen Dots',sans-serif;
+  --body:'Noto Sans',Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+section{position:relative;overflow:hidden}
+p{margin:0}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.lead{font-size:clamp(18px,1.9vw,21px);line-height:1.5;max-width:30em}
+.img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Faixa de texto em movimento */
+.ticker{background:var(--ink);color:var(--green);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:var(--display);text-transform:uppercase;font-size:14px;letter-spacing:.12em}
+.ticker .track,.tape .track{display:inline-flex;animation:marquee 26s linear infinite}
+.ticker span{padding:0 28px}
+.ticker span.dot{color:var(--pink)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Cabeçalho com o logo original */
+.head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 0}
+.logo{display:inline-block;line-height:0}
+.logo img{display:block;height:84px;width:auto;border-radius:6px}
+.head nav{display:flex;gap:26px;flex-wrap:wrap}
+.head nav a{font-weight:700;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.1em}
+.head nav a:hover{color:var(--pink)}
+.bag{font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;background:var(--green);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+
+/* Botões */
+.btn{display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:14px;text-decoration:none;background:var(--ink);color:var(--paper);border-radius:999px;padding:16px 30px;margin:8px 12px 0 0;transition:transform .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-3px);background:var(--green);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.alt:hover{background:var(--pink);color:var(--paper);box-shadow:none}
+.btn.soon{opacity:.45;pointer-events:none}
+
+/* Herói */
+.hero{background:var(--pink);padding:56px 0 130px;color:var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(56px,8.4vw,128px);margin:18px 0 0;color:var(--paper)}
+.hero h1 .l2{display:block;color:var(--green)}
+.hero .lead{margin-top:28px;color:var(--paper)}
+.frame{position:relative;border-radius:24px;overflow:hidden;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink);background:var(--ink)}
+.frame .img{display:block;width:100%;height:auto}
+.hero .btn.alt{color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.hero .btn.alt:hover{color:var(--ink);background:var(--green);box-shadow:none}
+.hero .btn{background:var(--ink)}
+
+/* Fita */
+.tape{background:var(--green);color:var(--ink);transform:rotate(-1.5deg);margin:-26px -30px 0;padding:14px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap;position:relative;z-index:4}
+.tape .track{animation-duration:20s;font-family:var(--display);text-transform:uppercase;font-size:clamp(20px,2.6vw,32px);line-height:1}
+.tape span{padding:0 22px}
+.tape span.star{color:var(--pink)}
+
+/* Conceito */
+.concept{background:var(--paper);padding:130px 0 120px}
+.concept h2{font-size:clamp(40px,5.6vw,84px);max-width:14ch;margin:14px 0 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;align-items:start}
+.note{border:3px solid var(--ink);border-radius:24px;padding:34px 30px 38px;box-shadow:10px 10px 0 var(--ink)}
+.note h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.1;margin:0 0 16px}
+.note.n1{background:var(--pink-soft)}
+.note.n2{background:var(--green-soft)}
+.note.n3{background:var(--ink);color:var(--paper)}
+.note.n3 h3{color:var(--green)}
+
+/* Campanha */
+.phases{background:var(--ink);color:var(--paper);padding:120px 0}
+.phases h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-radius:20px;overflow:hidden;border:3px solid var(--paper)}
+.step{padding:34px 28px 40px;border-right:3px solid var(--paper);background:var(--ink)}
+.step:last-child{border-right:0}
+.step:nth-child(2){background:var(--pink)}
+.step:nth-child(3){background:var(--green);color:var(--ink)}
+.step .n{font-family:var(--display);font-size:56px;line-height:1;display:block}
+.step h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;margin:14px 0 10px;line-height:1.1}
+.step p{font-size:16px}
+
+/* Peças */
+.pieces{background:var(--pink-soft);padding:120px 0 110px;border-bottom:3px solid var(--ink)}
+.pieces h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 0}
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.ctl{width:60px;height:60px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:22px;cursor:pointer;margin-left:10px;transition:transform .2s ease,background .2s}
+.ctl:hover{background:var(--green);transform:rotate(-8deg)}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 6px 34px;scrollbar-width:thin}
+.item{flex:0 0 300px;scroll-snap-align:start;margin:0;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px;box-shadow:10px 10px 0 var(--ink);transition:transform .25s ease}
+.item:hover{transform:translateY(-8px)}
+.shot{height:380px;border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:var(--ink)}
+.item.tall .shot{height:420px}
+.item.story .shot{height:auto;aspect-ratio:9/16}
+.shot video{display:block;width:100%;height:100%;object-fit:cover}
+.item h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:20px;line-height:1.1;margin:16px 4px 6px}
+.item p{font-size:15px;padding:0 4px 4px}
+.item .spec{font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+
+/* Carrossel */
+.carousel-sec{background:var(--pink);color:var(--paper);padding:110px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.carousel-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.carousel-sec h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 0;color:var(--paper)}
+.carousel-sec .lead{margin-top:22px;color:var(--paper)}
+.slides{position:relative;aspect-ratio:4/5;max-width:440px;width:100%;margin:0 auto;border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:14px 14px 0 var(--ink);background:var(--ink)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;cursor:pointer}
+.slides img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:2}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.dots i.on{background:var(--green)}
+
+/* Vídeos: dois campos (YouTube e Reels) */
+.video{background:var(--ink);color:var(--paper);padding:120px 0 120px}
+.video h2{font-size:clamp(40px,5.4vw,80px);margin:14px 0 0;color:var(--paper)}
+.video-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:start;margin-top:56px}
+.vcard{background:var(--paper);color:var(--ink);border:3px solid var(--paper);border-radius:22px;padding:18px;box-shadow:12px 12px 0 var(--pink)}
+.vcard .vbox{border-radius:14px;overflow:hidden;background:var(--ink);aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.vcard .vbox.v916{aspect-ratio:9/16;max-height:560px;width:auto;margin:0 auto}
+.vcard video{width:100%;height:100%;object-fit:cover;display:block}
+.vcard h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;margin:18px 4px 6px}
+.vcard p{padding:0 4px;font-size:15px}
+.vcard .btn{margin:14px 4px 4px}
+.vcard .btn.soon{background:var(--ink)}
+.vbox .empty{font-family:var(--display);text-transform:uppercase;color:var(--green);font-size:18px;letter-spacing:.06em;text-align:center;padding:20px}
+
+/* Instagram */
+.insta{background:var(--green);padding:110px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.insta-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+.cones{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.cone{display:block;transition:transform .25s ease}
+.cone img{display:block;height:360px;width:auto;max-width:100%}
+.cone:hover{transform:translateY(-8px) rotate(-3deg)}
+.cone.c2{transform:translateY(-30px)}
+.cone.c2:hover{transform:translateY(-38px) rotate(3deg)}
+.insta h2{font-size:clamp(40px,5.2vw,76px);margin:14px 0 0}
+.insta .lead{margin-top:22px}
+
+/* Onde comprar */
+.buy{background:var(--pink);padding:120px 0 130px}
+.ticket{background:var(--paper);border:3px solid var(--ink);border-radius:32px;padding:68px 60px;box-shadow:14px 14px 0 var(--ink);max-width:980px;margin:0 auto;text-align:center}
+.ticket h2{font-size:clamp(40px,6vw,84px);margin:14px 0 0}
+.ticket .lead{margin:24px auto 0}
+.ticket .btn{margin-top:28px}
+
+/* Rodapé */
+footer{background:var(--ink);color:var(--paper);padding:0 0 40px}
+footer .tape{background:var(--pink);color:var(--paper);margin:0 -30px}
+footer .tape span.star{color:var(--green)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:15px;padding-top:40px}
+.foot .logo{background:var(--paper)}
+
+/* Movimento de entrada, só transformações */
+@keyframes rise{from{transform:translateY(36px)}to{transform:none}}
+.hero h1 .l1,.hero h1 .l2{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .l2{animation-delay:.12s}
+.hero .frame{animation:rise 1s .25s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead,.hero .btn{animation:rise .9s .4s cubic-bezier(.2,.7,.2,1) both}
+
+@media (max-width:900px){
+  .carousel-grid{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:10.5vw;overflow-wrap:anywhere}
+  .hero .frame{box-shadow:10px 10px 0 var(--ink)}
+  .hero-grid,.cards3,.steps,.video-grid,.insta-grid{grid-template-columns:1fr}
+  .steps .step{border-right:0;border-bottom:3px solid var(--paper)}
+  .steps .step:last-child{border-bottom:0}
+  .head nav{display:none}
+  .cone img{height:240px}
+  .ticket{padding:52px 26px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Sua nova obsessão</span><span class="dot">✶</span><span>Bichone Trufado</span><span class="dot">✶</span><span>Trufado de verdade</span><span class="dot">✶</span><span>Sua nova obsessão</span><span class="dot">✶</span><span>Bichone Trufado</span><span class="dot">✶</span><span>Trufado de verdade</span><span class="dot">✶</span>
+  </div>
+</div>
+
+<header class="wrap head">
+  <a class="logo" href="#topo" aria-label="Bichone Trufado, início"><img src="assets/logo-original.jpg" alt="Bichone Trufado"></a>
+  <nav aria-label="Seções">
+    <a href="#conceito">Conceito</a>
+    <a href="#pecas">Peças</a>
+    <a href="#videos">Vídeos</a>
+    <a href="#instagram">Instagram</a>
+  </nav>
+  <a class="bag" href="#onde">Onde comprar</a>
+</header>
+
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Campanha de lançamento</p>
+        <h1 class="display">
+          <span class="l1">Sua nova</span>
+          <span class="l2">obsessão</span>
+        </h1>
+        <p>
+          <a class="btn" href="#onde">Quero provar</a><a class="btn alt" href="#videos">Ver os vídeos</a>
+        </p>
+      </div>
+      <div class="frame">
+        <img class="img" src="assets/key-visual.jpg" alt="Key visual da campanha Sua nova obsessão, com o Bichone Trufado em tons de rosa e verde">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true">
+  <div class="track">
+    <span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Trufado</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Trufado</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Trufado</span><span class="star">✶</span>
+  </div>
+</div>
+
+<section class="concept" id="conceito">
+  <div class="wrap">
+    <p class="kicker">Conceito</p>
+    <h2 class="display">Uma marca nova que começa pelo desejo</h2>
+    <div class="cards3">
+      <article class="note n1">
+        <h3>Provocativo</h3>
+      </article>
+      <article class="note n2">
+        <h3>Brincalhão</h3>
+      </article>
+      <article class="note n3">
+        <h3>Direto</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pieces" id="pecas">
+  <div class="wrap">
+    <div class="rail-head">
+      <div>
+        <p class="kicker">Peças da campanha</p>
+        <h2 class="display">Da vitrine ao celular</h2>
+      </div>
+      <div>
+        <button class="ctl" data-dir="-1" aria-label="Peça anterior">←</button><button class="ctl" data-dir="1" aria-label="Próxima peça">→</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Peças da campanha">
+      <figure class="item">
+        <div class="shot"><img class="img" src="assets/key-visual.jpg" alt="Key visual"></div>
+        <h3>Key visual</h3>
+        <p>Imagem-mãe da campanha.</p>
+      </figure>
+      <figure class="item">
+        <div class="shot"><img class="img" src="assets/impresso-panfleto.jpg" alt="Panfleto 10 × 15 cm"></div>
+        <h3>Impresso · Panfleto</h3>
+        <p>Distribuição direta.</p>
+        <p class="spec">10 × 15 cm</p>
+      </figure>
+      <figure class="item">
+        <div class="shot"><img class="img" src="assets/impresso-mockup.jpg" alt="Mockup da arte impressa do panfleto"></div>
+        <h3>Impresso · Mockup</h3>
+        <p>Como o panfleto aparece na mão.</p>
+      </figure>
+      <figure class="item tall">
+        <div class="shot"><img class="img" src="assets/midia-externa-1.jpg" alt="Peça de mídia externa, versão 1"></div>
+        <h3>Mídia externa</h3>
+        <p>Peça de rua, lida de longe.</p>
+      </figure>
+      <figure class="item">
+        <div class="shot"><img class="img" src="assets/midia-eletronica-tela.jpg" alt="Peça para mídia eletrônica"></div>
+        <h3>Mídia eletrônica</h3>
+        <p>Telas de elevador e pontos de fluxo.</p>
+      </figure>
+      <figure class="item tall story">
+        <div class="shot"><img class="img" src="assets/story-cone-da-semana.jpg" alt="Story Cone da semana"></div>
+        <h3>Story</h3>
+        <p>Redes sociais, com chamada para ação.</p>
+        <p class="spec">1080 × 1920 px</p>
+      </figure>
+      <figure class="item tall story">
+        <div class="shot"><video controls preload="metadata" playsinline poster="assets/story-video-capa.jpg" aria-label="Story em vídeo da campanha"><source src="assets/reels.mp4" type="video/mp4"></video></div>
+        <h3>Story · vídeo</h3>
+        <p>Versão em vídeo do story.</p>
+        <p class="spec">1080 × 1920 px</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="carousel-sec" id="carrossel">
+  <div class="wrap carousel-grid">
+    <div>
+      <p class="kicker">Carrossel</p>
+      <h2 class="display">Carrossel da campanha</h2>
+    </div>
+    <div class="slides" id="slides" aria-label="Carrossel da campanha, passa sozinho">
+      <img class="on" src="assets/carrossel-1.jpg" alt="Carrossel, página 1">
+      <img src="assets/carrossel-2.jpg" alt="Carrossel, página 2">
+      <img src="assets/carrossel-3.jpg" alt="Carrossel, página 3">
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="video" id="videos">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--green)">Vídeos</p>
+    <h2 class="display">Assista ao lançamento</h2>
+    <div class="video-grid">
+      <article class="vcard">
+        <div class="vbox"><video controls preload="metadata" playsinline poster="assets/youtube-bichone-capa.jpg" aria-label="Vídeo do lançamento Bichone Trufado no YouTube"><source src="assets/youtube-bichone.mp4" type="video/mp4"></video></div>
+        <h3>YouTube</h3>
+        <p>Versão completa do lançamento.</p>
+      </article>
+      <article class="vcard">
+        <div class="vbox v916"><video controls preload="metadata" playsinline poster="assets/reels-bichone-capa.jpg" aria-label="Reels do lançamento Bichone Trufado"><source src="assets/reels-bichone.mp4" type="video/mp4"></video></div>
+        <h3>Reels</h3>
+        <p>Formato vertical para o celular.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="insta" id="instagram">
+  <div class="wrap insta-grid">
+    <div style="grid-column:span 1">
+      <p class="kicker">Instagram</p>
+      <h2 class="display">Siga a obsessão</h2>
+      <p><a class="btn" id="link-instagram" href="#" target="_blank" rel="noopener">Seguir no Instagram</a></p>
+    </div>
+    <div class="cones">
+      <a class="cone" id="cone-1" href="#" target="_blank" rel="noopener" aria-label="Bichone Queen B, abrir no Instagram"><img src="assets/cone-queen-b.png" alt="Bichone Queen B"></a>
+      <a class="cone c2" id="cone-2" href="#" target="_blank" rel="noopener" aria-label="Bichone Pirralha, abrir no Instagram"><img src="assets/cone-pirralha.png" alt="Bichone Pirralha"></a>
+      <a class="cone" id="cone-3" href="#" target="_blank" rel="noopener" aria-label="Bichone Bunny, abrir no Instagram"><img src="assets/cone-bunny.png" alt="Bichone chocolate bunny"></a>
+    </div>
+  </div>
+</section>
+
+<section class="buy" id="onde">
+  <div class="wrap">
+    <div class="ticket">
+      <p class="kicker">Onde comprar</p>
+      <h2 class="display">Já disponível para vendas</h2>
+      <p class="lead">Sob encomenda. Peça direto pelo Instagram do Bichone Trufado.</p>
+      <a class="btn" id="link-buy" href="https://www.instagram.com/bichonetrufado?dmpr=d2l0NmY3NGZ6dXh2" target="_blank" rel="noopener">Peça pelo Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="tape" aria-hidden="true">
+    <div class="track">
+      <span>Sua nova obsessão</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span><span>Sua nova obsessão</span><span class="star">✶</span><span>Bichone Trufado</span><span class="star">✶</span>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<script>
+  /* Preencha aqui os links do YouTube e do Reels. Enquanto estiverem vazios, os botões mostram "Em breve". */
+  var CAMPANHA = {
+    youtube: "",     /* campo 1: link do vídeo no YouTube */
+    reels: "",       /* campo 2: link do Reels no Instagram */
+    instagram: "https://www.instagram.com/bichonetrufado?dmpr=d2l0NmY3NGZ6dXh2"
+  };
+
+  (function () {
+    function setLink(id, url, label) {
+      var el = document.getElementById(id);
+      if (!el || !url) return;
+      el.href = url;
+      el.classList.remove('soon');
+      if (label) el.textContent = label;
+    }
+    setLink('link-youtube', CAMPANHA.youtube, 'Assistir no YouTube');
+    setLink('link-reels', CAMPANHA.reels, 'Ver no Reels');
+    setLink('link-instagram', CAMPANHA.instagram);
+    setLink('cone-1', CAMPANHA.instagram);
+    setLink('cone-2', CAMPANHA.instagram);
+    setLink('cone-3', CAMPANHA.instagram);
+
+    var rail = document.getElementById('rail');
+    if (!rail) return;
+    function step(dir) {
+      var item = rail.querySelector('.item');
+      rail.scrollBy({ left: dir * (item.offsetWidth + 28), behavior: 'smooth' });
+    }
+    document.querySelectorAll('.ctl').forEach(function (b) {
+      b.addEventListener('click', function () { step(parseInt(b.getAttribute('data-dir'), 10)); });
+    });
+    rail.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var box = document.getElementById('slides');
+    if (!box) return;
+    var imgs = box.querySelectorAll('img');
+    var dots = box.querySelectorAll('.dots i');
+    var cur = 0;
+    function show(i) {
+      cur = (i + imgs.length) % imgs.length;
+      imgs.forEach(function (im, k) { im.classList.toggle('on', k === cur); });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); });
+    }
+    box.addEventListener('click', function () { show(cur + 1); });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) setInterval(function () { show(cur + 1); }, 3500);
+  })();
+</script>
+</body>
+</html>
